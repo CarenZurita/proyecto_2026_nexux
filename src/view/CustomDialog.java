@@ -11,7 +11,6 @@ import java.awt.Insets;
 import java.awt.RenderingHints;
 import java.awt.event.ActionListener;
 import javax.swing.BorderFactory;
-import javax.swing.Box;
 import javax.swing.JButton;
 import javax.swing.JComponent;
 import javax.swing.JDialog;

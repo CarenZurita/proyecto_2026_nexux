@@ -38,11 +38,11 @@ import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableCellEditor;
 import javax.swing.table.TableCellRenderer;
 
+import controller.MedicamentoController;
 import model.Medicamento;
 import model.Rol;
 import model.Usuario;
 import service.DatosMedicamento;
-import controller.MedicamentoController;
 
 /**
  * Vista MVC del inventario: presenta búsqueda, stock y acciones de administración;
@@ -50,7 +50,6 @@ import controller.MedicamentoController;
  */
 public class MedicamentoView extends JPanel {
     private static final Color AZUL = new Color(0x2563EB);
-    private static final Color AZUL_CLARO = new Color(0xDBEAFE);
     private static final Color OSCURO = new Color(0x1E293B);
     private static final Color FONDO = new Color(0xF1F5F9);
     private static final Color TEXTO_SECUNDARIO = new Color(0x64748B);
@@ -541,13 +540,9 @@ public class MedicamentoView extends JPanel {
     /** Gestiona las acciones de fila sin trasladar reglas de negocio a la tabla. */
     private class AccionesEditor extends AbstractCellEditor implements TableCellEditor {
         private final JPanel panel = new JPanel(new FlowLayout(FlowLayout.CENTER, 8, 9));
-        private final Consumer<String> editarAccion;
-        private final Consumer<String> eliminarAccion;
         private String codigo;
 
         AccionesEditor(Consumer<String> editarAccion, Consumer<String> eliminarAccion) {
-            this.editarAccion = editarAccion;
-            this.eliminarAccion = eliminarAccion;
             panel.setOpaque(true);
             panel.setBackground(Color.WHITE);
 

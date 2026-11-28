@@ -26,6 +26,7 @@ final class DatePicker extends JPanel {
     private static final Color AZUL = new Color(0x2563EB);
     private static final DateTimeFormatter FORMATO_FECHA =
             DateTimeFormatter.ofPattern("dd/MM/uuuu");
+    @SuppressWarnings("deprecation")
     private static final DateTimeFormatter FORMATO_MES =
             DateTimeFormatter.ofPattern("MMMM uuuu", new Locale("es"));
     private static final String[] DIAS = {"L", "M", "X", "J", "V", "S", "D"};

@@ -275,10 +275,6 @@ public class Medicamento {
         return stockMinimo;
     }
 
-    public String getDescripcion() {
-        return categoria;
-    }
-
     /**
      * Reduce el stock solo si la cantidad es positiva y no supera lo disponible.
      *

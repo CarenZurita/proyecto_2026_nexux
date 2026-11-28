@@ -18,7 +18,7 @@ import service.AutenticacionService;
 import service.GestionUsuariosService;
 import service.RecuperacionService;
 
-class UsuarioServicesRepositoryTest {
+class UsuarioServiceTest {
     @TempDir
     Path directorioTemporal;
 

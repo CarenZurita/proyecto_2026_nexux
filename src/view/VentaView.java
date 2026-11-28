@@ -1,19 +1,40 @@
 
 package view;
 
-import javax.swing.*;
-import javax.swing.border.EmptyBorder;
-import javax.swing.table.DefaultTableModel;
-import java.awt.*;
-import java.awt.event.*;
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Component;
+import java.awt.Cursor;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+import java.awt.Font;
+import java.awt.GridLayout;
 import java.awt.print.PrinterException;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.*;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Objects;
+
+import javax.swing.Box;
+import javax.swing.BoxLayout;
+import javax.swing.JButton;
+import javax.swing.JComponent;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTable;
+import javax.swing.JTextArea;
+import javax.swing.JTextField;
+import javax.swing.ListSelectionModel;
+import javax.swing.border.EmptyBorder;
+import javax.swing.table.DefaultTableModel;
 
 import model.Administrador;
 import model.DetalleVenta;
@@ -289,16 +310,19 @@ public class VentaView extends JPanel {
 
         txtEfectivo.getDocument().addDocumentListener(
                 new javax.swing.event.DocumentListener() {
+                    @Override
                     public void insertUpdate(
                             javax.swing.event.DocumentEvent e) {
                         calcularCambio();
                     }
 
+                    @Override
                     public void removeUpdate(
                             javax.swing.event.DocumentEvent e) {
                         calcularCambio();
                     }
 
+                    @Override
                     public void changedUpdate(
                             javax.swing.event.DocumentEvent e) {
                         calcularCambio();
@@ -331,8 +355,8 @@ public class VentaView extends JPanel {
 
     private void agregar(JPanel panel, Component componente) {
         if (panel.getLayout() instanceof BoxLayout) {
-            if (componente instanceof JComponent) {
-                ((JComponent) componente).setAlignmentX(
+            if (componente instanceof JComponent jComponent) {
+                jComponent.setAlignmentX(
                         Component.LEFT_ALIGNMENT);
             }
         }

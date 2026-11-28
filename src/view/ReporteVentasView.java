@@ -1,6 +1,18 @@
 package view;
 
-import java.awt.*;
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Component;
+import java.awt.Cursor;
+import java.awt.Dialog;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+import java.awt.Font;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
+import java.awt.GridLayout;
+import java.awt.Insets;
+import java.awt.Window;
 import java.awt.event.ActionEvent;
 import java.math.BigDecimal;
 import java.text.NumberFormat;
@@ -11,9 +23,24 @@ import java.time.format.ResolverStyle;
 import java.util.List;
 import java.util.Locale;
 import java.util.function.Consumer;
-import javax.swing.*;
+
+import javax.swing.AbstractCellEditor;
+import javax.swing.BorderFactory;
+import javax.swing.JButton;
+import javax.swing.JComponent;
+import javax.swing.JDialog;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTable;
+import javax.swing.JTextArea;
+import javax.swing.JTextField;
+import javax.swing.KeyStroke;
+import javax.swing.ListSelectionModel;
+import javax.swing.SwingUtilities;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
+
 import service.ReporteVentasService;
 import service.ReporteVentasService.Fila;
 
@@ -276,6 +303,7 @@ public class ReporteVentasView extends JPanel {
 
     private static String importe(BigDecimal valor) {
         if (valor == null) return "Sin registro";
+        @SuppressWarnings("deprecation")
         NumberFormat formato = NumberFormat.getNumberInstance(new Locale("es", "BO"));
         formato.setMinimumFractionDigits(2);
         formato.setMaximumFractionDigits(2);

@@ -7,7 +7,6 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.AtomicMoveNotSupportedException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.List;
@@ -21,10 +20,14 @@ public class UsuarioRepository {
     private final Path archivo;
 
     /**
-     * Usa la ruta de datos relativa al directorio de trabajo.
+     * Usa la ruta de datos resuelta automáticamente (JAR, env var, o working dir).
      */
     public UsuarioRepository() {
-        this(Paths.get("datos", "usuarios.txt"));
+        try {
+            this.archivo = DataDirectoryResolver.resolve("usuarios.txt");
+        } catch (IOException e) {
+            throw new IllegalStateException("No se pudo resolver el directorio de datos", e);
+        }
     }
 
     /**
