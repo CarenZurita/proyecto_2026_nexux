@@ -4,7 +4,6 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
 import java.util.List;
@@ -14,7 +13,11 @@ public class VentaRepository {
     private final Path archivo;
 
     public VentaRepository() {
-        this(Paths.get("datos", "ventas.txt"));
+        try {
+            this.archivo = DataDirectoryResolver.resolve("ventas.txt");
+        } catch (IOException e) {
+            throw new IllegalStateException("No se pudo resolver el directorio de datos", e);
+        }
     }
 
     public VentaRepository(Path archivo) {

@@ -1,7 +1,6 @@
 package service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -22,6 +21,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import persistence.UsuarioRepository;
 
+@SuppressWarnings({"unused", "ResultOfMethodCallIgnored"})
 class RecuperacionServiceTest {
     private static final long INICIO = 1_000L;
     private static final long DURACION_PERMISO = 5 * 60_000L;
@@ -38,10 +38,12 @@ class RecuperacionServiceTest {
 
     @BeforeEach
     void crearServiciosConRepositorioTemporal() throws IOException, GeneralSecurityException {
-        repositorio = new UsuarioRepository(directorioTemporal.resolve("usuarios.txt"));
+        Path archivoUsuarios = directorioTemporal.resolve("usuarios.txt");
+        repositorio = new UsuarioRepository(archivoUsuarios);
         autenticacionService = new AutenticacionService(repositorio);
-        recuperacionService = crearServicio(repositorio, INICIO);
         autenticacionService.inicializarAdministrador();
+        Clock relojInicial = Clock.fixed(Instant.ofEpochMilli(INICIO), ZoneOffset.UTC);
+        recuperacionService = new RecuperacionService(repositorio, relojInicial);
     }
 
     @Test

@@ -1,0 +1,153 @@
+============================================================
+  SALUD VIDA - Gestor de Farmacia
+  Guía de Instalación y Uso
+============================================================
+
+VERSIÓN: 1.0
+JAVA REQUERIDO: 17 o superior (LTS)
+
+
+----------------------------------------------------------------
+1. REQUISITOS DEL SISTEMA
+----------------------------------------------------------------
+- Sistema Operativo: Windows 10/11 (64-bit)
+- Java: Version 17 LTS o superior (recomendado: Eclipse Temurin 17/21)
+- Memoria: Minimo 512 MB RAM disponible
+- Espacio en disco: ~50 MB (aplicacion + datos)
+
+Para verificar si Java esta instalado:
+  Abra una terminal (cmd o PowerShell) y ejecute:
+    java -version
+
+Debe mostrar algo como:
+  openjdk version "17.0.x" / "21.0.x" / "23.0.x"
+
+Si no esta instalado o es version antigua:
+  Descargue e instale desde: https://adoptium.net/temurin/releases/
+  (Seleccione "JDK" y version "17 (LTS)" o "21 (LTS)")
+
+
+----------------------------------------------------------------
+2. CÓMO INICIAR LA APLICACIÓN
+----------------------------------------------------------------
+OPCIÓN A - Doble clic (Recomendado):
+  1. Abra la carpeta "SaludVida" (donde está este archivo)
+  2. Haga doble clic en "iniciar.bat"
+  3. Se abrirá una ventana de consola y luego la aplicación gráfica
+
+OPCIÓN B - Línea de comandos:
+  1. Abra cmd o PowerShell en la carpeta "SaludVida"
+  2. Ejecute: java -jar SaludVida.jar
+
+
+----------------------------------------------------------------
+3. ESTRUCTURA DE CARPETAS
+----------------------------------------------------------------
+SaludVida/
+├── SaludVida.jar          # Aplicación ejecutable
+├── iniciar.bat            # Script de inicio (doble clic)
+├── LEEME.txt              # Este archivo
+└── datos/                 # Datos de la aplicación (NO BORRAR)
+    ├── medicamentos.txt   # Inventario de medicamentos
+    ├── usuarios.txt       # Cuentas de usuario
+    └── ventas.txt         # Historial de ventas
+
+
+----------------------------------------------------------------
+4. DÓNDE SE GUARDAN LOS DATOS
+----------------------------------------------------------------
+Los datos se guardan AUTOMÁTICAMENTE en la carpeta "datos/"
+junto al archivo JAR. Cada vez que registre un medicamento,
+realice una venta o cree un usuario, los cambios se guardan
+inmediatamente en los archivos TXT correspondientes.
+
+IMPORTANTE:
+- NO mueva ni renombre la carpeta "datos" mientras usa la app
+- NO edite los archivos TXT manualmente (puede corromper datos)
+- Los respaldos automáticos se crean como archivos .bak
+
+
+----------------------------------------------------------------
+5. COPIA DE SEGURIDAD (BACKUP)
+----------------------------------------------------------------
+Para hacer una copia de seguridad completa:
+  1. Cierre la aplicación Salud Vida
+  2. Copie TODA la carpeta "datos/" a otra ubicación
+     (ej. USB, disco externo, nube)
+  3. Para restaurar: reemplace la carpeta "datos/" con su copia
+
+Los archivos a respaldar son:
+  - datos/medicamentos.txt
+  - datos/usuarios.txt
+  - datos/ventas.txt
+
+
+----------------------------------------------------------------
+6. CÓMO COMPARTIR CON OTRA PERSONA
+----------------------------------------------------------------
+Para compartir la aplicación completa:
+  1. Copie TODA la carpeta "SaludVida" (con todo su contenido)
+  2. Envíe la carpeta completa (ZIP, USB, nube, etc.)
+  3. La otra persona solo necesita:
+     - Tener Java 17+ instalado
+     - Hacer doble clic en "iniciar.bat"
+
+NO incluya:
+  - Carpetas del IDE (.idea, .vscode, target, etc.)
+  - Código fuente (carpeta src/)
+  - Archivos .git/
+  - Archivos .bak de respaldo antiguos
+
+
+----------------------------------------------------------------
+7. CUENTAS DE USUARIO POR DEFECTO
+----------------------------------------------------------------
+La instalación incluye estas cuentas de prueba:
+
+Administrador:
+  Usuario: admin
+  Contraseña: admin123
+
+Encargados:
+  Usuario: adrian1     Contraseña: clave123
+  Usuario: caren       Contraseña: clave123
+  Usuario: juanh       Contraseña: clave123
+
+CAMBIE LAS CONTRASEÑAS EN EL PRIMER ACCESO por seguridad.
+
+
+----------------------------------------------------------------
+8. SOLUCIÓN DE PROBLEMAS
+----------------------------------------------------------------
+PROBLEMA: "No se encontro Java en el sistema"
+  SOLUCIÓN: Instale Java 17+ desde adoptium.net y reinicie terminal
+
+PROBLEMA: "Se requiere Java 17 o superior. Version detectada: 1.8"
+  SOLUCIÓN: Tiene Java 8 instalado. Instale Java 17+ y asegúrese
+            de que esté en el PATH del sistema.
+
+PROBLEMA: La ventana no aparece / error gráfico
+  SOLUCIÓN: Ejecute desde cmd para ver el error:
+            java -jar SaludVida.jar
+
+PROBLEMA: "Acceso denegado" al guardar datos
+  SOLUCIÓN: Ejecute iniciar.bat como Administrador, o mueva la
+            carpeta SaludVida a una ubicación sin restricciones
+            (ej. Documentos, Escritorio, no Program Files)
+
+PROBLEMA: Datos no se guardan
+  SOLUCIÓN: Verifique que la carpeta "datos/" existe y tiene
+            permisos de escritura. No la mueva ni renombre.
+
+
+----------------------------------------------------------------
+9. CONTACTO Y SOPORTE
+----------------------------------------------------------------
+Para reportar problemas o sugerencias:
+  - Revisar la consola (ventana negra) para mensajes de error
+  - Verificar archivos .bak en carpeta datos/ para recuperación
+
+============================================================
+  Salud Vida - Sistema de Gestión de Farmacia
+  Desarrollado con Java 17 + Swing + Maven
+============================================================

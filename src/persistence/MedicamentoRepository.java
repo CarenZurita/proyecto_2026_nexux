@@ -4,7 +4,6 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
 import java.util.List;
@@ -19,10 +18,14 @@ public class MedicamentoRepository {
     private final Path archivo;
 
     /**
-     * Usa la ruta de datos relativa al directorio de trabajo.
+     * Usa la ruta de datos resuelta automáticamente (JAR, env var, o working dir).
      */
     public MedicamentoRepository() {
-        this(Paths.get("datos", "medicamentos.txt"));
+        try {
+            this.archivo = DataDirectoryResolver.resolve("medicamentos.txt");
+        } catch (IOException e) {
+            throw new IllegalStateException("No se pudo resolver el directorio de datos", e);
+        }
     }
 
     /**

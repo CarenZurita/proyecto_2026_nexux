@@ -1,17 +1,17 @@
 package service;
 
+import java.io.IOException;
+import java.nio.file.Path;
+import java.security.GeneralSecurityException;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-
-import java.io.IOException;
-import java.nio.file.Path;
-import java.security.GeneralSecurityException;
-import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+
 import model.Medicamento;
 import model.Rol;
 import model.Usuario;
@@ -27,6 +27,7 @@ class MedicamentoServiceTest {
     private Usuario encargado;
 
     @BeforeEach
+    @SuppressWarnings("unused")
     void preparar() throws GeneralSecurityException {
         Path archivoMedicamentos = directorioTemporal.resolve("medicamentos.txt");
         repositorio = new MedicamentoRepository(archivoMedicamentos);
