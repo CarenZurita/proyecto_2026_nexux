@@ -29,7 +29,8 @@ public class ConfiguracionView extends JPanel {
         }
         this.sesion = sesion;
         this.seguridadCuentaController = seguridadCuentaController;
-        this.puedeConfigurarRecuperacion = Rol.ADMINISTRADOR.equals(sesion.getRol());
+        this.puedeConfigurarRecuperacion = Rol.ADMINISTRADOR.equals(sesion.getRol())
+                || Rol.ENCARGADO.equals(sesion.getRol());
         setBackground(new Color(0xF1F5F9));
         setBorder(BorderFactory.createEmptyBorder(30, 30, 30, 30));
 
