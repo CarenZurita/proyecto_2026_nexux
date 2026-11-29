@@ -1,4 +1,2 @@
-admin;Administrador;ADMINISTRADOR;true;j8U/NGjrLf0fwyzBzCK55A==;rN1U3coBamtoIxb95gYToH2qMfeB2k1a0XT9ExepQ=;yAxQRiBOTHDIectKjRktPg==;nbmL8Xl9Uv5KVdarHw4rjUw/bs8VyKsYc7UKwLynxEE=;MDSXt0FEGFWOszylZnuCNQ==;j44xjfrPZYg9ERVNqg/4w7xICDEy78qHmqMrMbhmuas=;0;0;1
+admin;Administrador;ADMINISTRADOR;true;N9t+rlqKXnBu0q+6HqcOCQ==;6pJZNqcHBw8kNpa1XqHrqGUb/0bFlckBvCS2kGv+lJE=;mHH3zx19xSYa7GU1fmgsOg==;ydkV7ItxbPeQUeZ1DrnaWROZJLiIl9Ss3uFJf3cBVlM=;ZxfRrKR4xh6oi3ouk4J65A==;s2VDTeeUfA58d9LzT+rXybGJd6DHhmywtMWhMSJ0qfc=;0;0;1
 juand;Juan Daniel Huertas;ENCARGADO;true;JTOQO+n+s5JdfBuGZ5fEZw==;IcBV88eLvI5oJmLWIgdpXYH/sTXu6Ss2FN4mGLfoLUs=;2
-carenz;Caren Zurita;ENCARGADO;true;DUDR5L/zglR56CXJBmD1Zg==;RLkNTG/zxotbFrmC1YxX3Z/fNuVYGsyEVx63z+5LAU=;3
-adrianv;Adrian Vargas;ENCARGADO;true;4xazTX9pxfkGR84TIXMPIA==;LCkDOp894TbBphxwM2sEbI8a5mvM2I8a5mvMo7L4c5m4=;4

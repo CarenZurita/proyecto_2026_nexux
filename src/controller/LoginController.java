@@ -222,6 +222,11 @@ public class LoginController {
 
     private static String mensajeError(Throwable causa) {
         if (causa instanceof IOException) {
+            String detalle = causa.getMessage();
+            if (detalle != null && !detalle.isBlank()
+                    && !detalle.startsWith("No se pudo")) {
+                return detalle + " Revisa el archivo datos/usuarios.txt.";
+            }
             return "No se pudo leer o guardar datos/usuarios.txt. La operación no se completó; "
                     + "revisa el archivo y sus permisos.";
         }
