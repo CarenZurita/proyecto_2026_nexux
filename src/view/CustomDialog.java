@@ -1,5 +1,6 @@
 package view;
 
+import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
@@ -7,236 +8,192 @@ import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.GridLayout;
-import java.awt.Insets;
 import java.awt.RenderingHints;
-import java.awt.event.ActionListener;
+import java.awt.Window;
+import java.awt.event.KeyEvent;
+
+import javax.swing.AbstractAction;
 import javax.swing.BorderFactory;
-import javax.swing.JButton;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
 import javax.swing.JComponent;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.KeyStroke;
 import javax.swing.SwingConstants;
-import javax.swing.Icon;
 import javax.swing.SwingUtilities;
+import javax.swing.border.EmptyBorder;
 
-/**
- * Componente de presentación reutilizable para avisos y confirmaciones;
- * las vistas lo usan para comunicar resultados sin acoplarse al dominio.
- */
 public final class CustomDialog {
-    /** Variantes visuales disponibles para los diálogos. */
     public enum TipoModal {
-        AVISO(360, false, new Color(0xE0F2FE), new Color(0x0284C7),
-                new Color(0x2563EB), "i"),
-        ADVERTENCIA(420, true, new Color(0xFEF3C7), new Color(0xD97706),
-                new Color(0x2563EB), "!"),
-        ELIMINACION(420, true, new Color(0xFEE2E2), new Color(0xEF4444),
-                new Color(0xEF4444), "!"),
-        EXITO(360, false, new Color(0xDCFCE7), new Color(0x16A34A),
-                new Color(0x16A34A), "✓"),
-        ERROR(360, false, new Color(0xFEE2E2), new Color(0xEF4444),
-                new Color(0x2563EB), "!"),
-        AVISO_PRECAUCION(360, false, new Color(0xFEF3C7), new Color(0xD97706),
-                new Color(0x2563EB), "!"),
-        CONFIRMACION(420, true, new Color(0xE0F2FE), new Color(0x0284C7),
-                new Color(0x2563EB), "?");
-
-        private final int ancho;
-        private final boolean confirmacion;
-        private final Color fondoIcono;
-        private final Color colorIcono;
-        private final Color colorPrimario;
-        private final String glifo;
-
-        TipoModal(int ancho, boolean confirmacion, Color fondoIcono,
-                  Color colorIcono, Color colorPrimario, String glifo) {
-            this.ancho = ancho;
-            this.confirmacion = confirmacion;
-            this.fondoIcono = fondoIcono;
-            this.colorIcono = colorIcono;
-            this.colorPrimario = colorPrimario;
-            this.glifo = glifo;
-        }
+        AVISO, ADVERTENCIA, ELIMINACION, EXITO, ERROR, AVISO_PRECAUCION, CONFIRMACION
     }
 
-    private static final Color TEXTO = new Color(0x1E293B);
-    private static final Color SECUNDARIO = new Color(0x4B5563);
+    private static final Color TEXTO = new Color(0x172554);
+    private static final Color AZUL = new Color(0x2563EB);
+    private static final Color AZUL_CLARO = new Color(0xE5EFFD);
+    private static final Color BORDE = new Color(0xD4DCE9);
+    private static final Color ROJO = new Color(0xE8333E);
+    private static final Color VERDE = new Color(0x17A765);
+    private static final Color NARANJA = new Color(0xF58A1F);
 
     private CustomDialog() { }
 
-    /** Devuelve true solo cuando el usuario confirma la acción. */
     public static boolean mostrar(Component padre, String titulo, String mensaje, TipoModal tipo) {
-        if (tipo == null) throw new IllegalArgumentException("El tipo de modal es obligatorio.");
-        if (tipo.confirmacion) {
-            return mostrarConfirmacion(
-                    padre, titulo, mensaje, tipo, textoAccionPredeterminado(titulo));
+        if (tipo == null) {
+            throw new IllegalArgumentException("El tipo de modal es obligatorio.");
         }
-        mostrarAviso(padre, titulo, mensaje, tipo);
-        return false;
+        boolean confirmacion = tipo == TipoModal.ELIMINACION
+                || tipo == TipoModal.ADVERTENCIA
+                || tipo == TipoModal.CONFIRMACION;
+        String[] acciones = confirmacion
+                ? new String[]{"Cancelar", textoAccion(titulo, tipo)}
+                : new String[]{"Aceptar"};
+        int seleccion = mostrarDialogo(padre, titulo, mensaje, null, tipo, acciones);
+        return confirmacion && seleccion == 1;
     }
 
     public static void mostrarInfo(Component padre, String titulo, String mensaje) {
-        mostrarAviso(padre, titulo, mensaje, TipoModal.AVISO);
+        mostrar(padre, titulo, mensaje, TipoModal.AVISO);
     }
 
     public static void mostrarExito(Component padre, String titulo, String mensaje) {
-        mostrarAviso(padre, titulo, mensaje, TipoModal.EXITO);
+        mostrar(padre, titulo, mensaje, TipoModal.EXITO);
     }
 
-    private static void mostrarAviso(Component padre, String titulo, String mensaje, TipoModal tipo) {
-        JDialog dialog = crearDialogo(padre, titulo);
-        JPanel contenido = crearContenido(dialog, titulo, mensaje, tipo);
-        JButton aceptar = boton("Aceptar", tipo.colorPrimario, Color.WHITE);
-        aceptar.setPreferredSize(new Dimension(240, 46));
-        aceptar.addActionListener(evento -> dialog.dispose());
-        JPanel acciones = new JPanel(new GridLayout(1, 1));
-        acciones.setOpaque(false);
-        acciones.setPreferredSize(new Dimension(260, 46));
-        acciones.add(aceptar);
-        agregarFila(contenido, acciones, 24, 0, true);
-        configurarYMostrar(dialog, contenido, aceptar, padre, tipo.ancho);
+    public static int mostrarComponente(Component padre, String titulo, JComponent cuerpo,
+                                        TipoModal tipo, String[] acciones) {
+        if (tipo == null) {
+            throw new IllegalArgumentException("El tipo de modal es obligatorio.");
+        }
+        String[] textos = acciones == null || acciones.length == 0
+                ? new String[]{"Aceptar"} : acciones.clone();
+        return mostrarDialogo(padre, titulo, null, cuerpo, tipo, textos);
     }
 
-    private static boolean mostrarConfirmacion(Component padre, String titulo,
-                                               String mensaje, TipoModal tipo,
-                                               String textoAccion) {
-        boolean[] confirmado = {false};
-        JDialog dialog = crearDialogo(padre, titulo);
-        JPanel contenido = crearContenido(dialog, titulo, mensaje, tipo);
-        JButton cancelar = boton("Cancelar", new Color(0xEEF6FD), new Color(0x173A63));
-        cancelar.setBorder(BorderFactory.createEmptyBorder(9, 12, 9, 12));
-        JButton aceptar = boton(textoAccion, tipo.colorPrimario, Color.WHITE);
-        ActionListener cerrar = evento -> dialog.dispose();
-        cancelar.addActionListener(cerrar);
-        aceptar.addActionListener(evento -> {
-            confirmado[0] = true;
-            dialog.dispose();
-        });
-        JPanel acciones = new JPanel(new GridLayout(1, 2, 12, 0));
-        acciones.setOpaque(false);
-        acciones.setPreferredSize(new Dimension(340, 46));
-        acciones.add(cancelar);
-        acciones.add(aceptar);
-        agregarFila(contenido, acciones, 28, 0, true);
-        configurarYMostrar(dialog, contenido, aceptar, padre, tipo.ancho);
-        return confirmado[0];
-    }
+    private static int mostrarDialogo(Component padre, String titulo, String mensaje,
+                                      JComponent componente, TipoModal tipo, String[] acciones) {
+        Window owner = SwingUtilities.getWindowAncestor(padre);
+        JDialog dialogo = new JDialog(owner, titulo, JDialog.ModalityType.APPLICATION_MODAL);
+        dialogo.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
+        dialogo.setUndecorated(true);
+        dialogo.setResizable(false);
 
-    private static JDialog crearDialogo(Component padre, String titulo) {
-        JDialog dialog = new JDialog(SwingUtilities.getWindowAncestor(padre), titulo,
-                JDialog.ModalityType.APPLICATION_MODAL);
-        dialog.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
-        dialog.setResizable(false);
-        dialog.setUndecorated(true);
-        return dialog;
-    }
+        JPanel tarjeta = new JPanel(new BorderLayout());
+        tarjeta.setBackground(Color.WHITE);
+        tarjeta.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(BORDE, 1, true),
+                BorderFactory.createEmptyBorder(0, 0, 0, 0)));
 
-    private static JPanel crearContenido(JDialog dialog, String titulo, String mensaje,
-                                         TipoModal tipo) {
-        Color borde = tipo == TipoModal.ERROR
-                ? new Color(0xFCA5A5) : new Color(0xE5E7EB);
-        Color fondo = tipo == TipoModal.ERROR
-                ? new Color(0xFFF7F7) : Color.WHITE;
-        JPanel contenido = new ComponentesRedondeados.Panel(
-                new java.awt.GridBagLayout(), fondo, 18, borde);
-        contenido.setBorder(BorderFactory.createEmptyBorder(8, 24, 24, 24));
+        JPanel barraTitulo = new JPanel(new BorderLayout());
+        barraTitulo.setBackground(new Color(0xF1F5FB));
+        barraTitulo.setBorder(new EmptyBorder(10, 14, 8, 10));
+        JLabel tituloBarra = new JLabel(titulo == null ? "" : titulo);
+        tituloBarra.setFont(new Font("SansSerif", Font.BOLD, 15));
+        tituloBarra.setForeground(TEXTO);
+        barraTitulo.add(tituloBarra, BorderLayout.CENTER);
 
-        JButton cerrar = new JButton("×");
-        cerrar.setFont(new Font("SansSerif", Font.PLAIN, 25));
+        JLabel cerrar = new JLabel("\u00D7", SwingConstants.CENTER);
+        cerrar.setFont(new Font("SansSerif", Font.PLAIN, 22));
         cerrar.setForeground(new Color(0x64748B));
-        cerrar.setBorder(BorderFactory.createEmptyBorder(0, 8, 0, 0));
-        cerrar.setContentAreaFilled(false);
-        cerrar.setFocusPainted(false);
+        cerrar.setPreferredSize(new Dimension(28, 24));
         cerrar.setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR));
-        cerrar.addActionListener(evento -> dialog.dispose());
-        java.awt.GridBagConstraints cerrarConstraints = new java.awt.GridBagConstraints();
-        cerrarConstraints.gridx = 0;
-        cerrarConstraints.gridy = 0;
-        cerrarConstraints.weightx = 1;
-        cerrarConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        cerrarConstraints.anchor = java.awt.GridBagConstraints.EAST;
-        cerrarConstraints.insets = new Insets(0, 0, 4, 0);
-        contenido.add(cerrar, cerrarConstraints);
+        cerrar.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override public void mouseClicked(java.awt.event.MouseEvent e) {
+                dialogo.dispose();
+            }
+        });
+        barraTitulo.add(cerrar, BorderLayout.EAST);
 
-        JLabel icono = new JLabel(new Icono(tipo));
-        icono.setAlignmentX(Component.CENTER_ALIGNMENT);
-        JLabel encabezado = new JLabel(escapar(titulo), SwingConstants.CENTER);
-        encabezado.setFont(new Font("SansSerif", Font.BOLD, 22));
-        encabezado.setForeground(tipo == TipoModal.ERROR
-                ? new Color(0xDC2626)
-                : tipo.confirmacion ? new Color(0x173A63) : TEXTO);
-        encabezado.setAlignmentX(Component.CENTER_ALIGNMENT);
-        encabezado.setHorizontalAlignment(SwingConstants.CENTER);
+        JPanel contenido = new JPanel();
+        contenido.setOpaque(false);
+        contenido.setLayout(new BoxLayout(contenido, BoxLayout.Y_AXIS));
+        contenido.setBorder(new EmptyBorder(14, 25, 20, 25));
 
-        String textoSeguro = escapar(mensaje == null ? "" : mensaje).replace("\n", "<br>");
-        int anchoTexto = tipo.ancho - 100;
-        JLabel descripcion = new JLabel("<html><div style='text-align: center; width: "
-                + anchoTexto + "px; color: #4B5563; font-family: sans-serif;'>"
-                + textoSeguro + "</div></html>", SwingConstants.CENTER);
-        descripcion.setHorizontalAlignment(SwingConstants.CENTER);
-        descripcion.setAlignmentX(Component.CENTER_ALIGNMENT);
-        descripcion.setForeground(SECUNDARIO);
-        descripcion.setFont(new Font("SansSerif", Font.PLAIN, 14));
-        Dimension descripcionPreferida = descripcion.getPreferredSize();
-        descripcion.setPreferredSize(new Dimension(anchoTexto + 12, descripcionPreferida.height));
-        descripcion.setMaximumSize(new Dimension(anchoTexto + 12, descripcionPreferida.height));
+        if (componente == null) {
+            JLabel icono = new JLabel(new Icono(tipo));
+            icono.setAlignmentX(Component.CENTER_ALIGNMENT);
+            contenido.add(icono);
+            contenido.add(Box.createVerticalStrut(10));
 
-        agregarFila(contenido, icono, 0, 0, false);
-        agregarFila(contenido, encabezado, 16, 0, true);
-        agregarFila(contenido, descripcion, 12, 0, true);
-        return contenido;
+            JLabel encabezado = new JLabel(escapar(titulo), SwingConstants.CENTER);
+            encabezado.setFont(new Font("SansSerif", Font.BOLD, 22));
+            encabezado.setForeground(TEXTO);
+            encabezado.setAlignmentX(Component.CENTER_ALIGNMENT);
+            contenido.add(encabezado);
+            contenido.add(Box.createVerticalStrut(8));
+
+            String textoSeguro = escapar(mensaje == null ? "" : mensaje)
+                    .replace("\r\n", "\n").replace("\r", "\n").replace("\n", "<br>");
+            JLabel descripcion = new JLabel("<html><div style='text-align:center;width:410px'>"
+                    + textoSeguro + "</div></html>", SwingConstants.CENTER);
+            descripcion.setFont(new Font("SansSerif", Font.PLAIN, 16));
+            descripcion.setForeground(new Color(0x24324B));
+            descripcion.setAlignmentX(Component.CENTER_ALIGNMENT);
+            contenido.add(descripcion);
+            contenido.add(Box.createVerticalStrut(16));
+        } else {
+            componente.setAlignmentX(Component.CENTER_ALIGNMENT);
+            contenido.add(componente);
+            contenido.add(Box.createVerticalStrut(14));
+        }
+
+        int[] resultado = {-1};
+        JPanel botones = new JPanel(new GridLayout(1, acciones.length,
+                acciones.length > 1 ? 14 : 0, 0));
+        botones.setOpaque(false);
+        botones.setMaximumSize(new Dimension(acciones.length > 1 ? 340 : 160, 46));
+        for (int i = 0; i < acciones.length; i++) {
+            final int indice = i;
+            boolean primario = acciones.length == 1 || i == acciones.length - 1;
+            boolean destructivo = tipo == TipoModal.ELIMINACION && primario;
+            ComponentesRedondeados.Boton boton =
+                    new ComponentesRedondeados.Boton(acciones[i]);
+            boton.setArco(8);
+            boton.setFont(new Font("SansSerif", Font.BOLD, 15));
+            boton.setCursor(java.awt.Cursor.getPredefinedCursor(
+                    java.awt.Cursor.HAND_CURSOR));
+            boton.setPreferredSize(new Dimension(acciones.length > 1 ? 158 : 150, 44));
+            boton.setBackground(primario
+                    ? destructivo ? ROJO : AZUL : AZUL_CLARO);
+            boton.setForeground(primario ? Color.WHITE : new Color(0x173A63));
+            boton.setBorder(BorderFactory.createEmptyBorder(8, 12, 8, 12));
+            boton.addActionListener(evento -> {
+                resultado[0] = indice;
+                dialogo.dispose();
+            });
+            botones.add(boton);
+        }
+        contenido.add(botones);
+
+        tarjeta.add(barraTitulo, BorderLayout.NORTH);
+        tarjeta.add(contenido, BorderLayout.CENTER);
+        dialogo.setContentPane(tarjeta);
+        dialogo.getRootPane().getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW)
+                .put(KeyStroke.getKeyStroke(KeyEvent.VK_ESCAPE, 0), "cerrar");
+        dialogo.getRootPane().getActionMap().put("cerrar", new AbstractAction() {
+            @Override public void actionPerformed(java.awt.event.ActionEvent e) {
+                dialogo.dispose();
+            }
+        });
+        if (acciones.length > 0) {
+            dialogo.getRootPane().setDefaultButton(
+                    (javax.swing.JButton) botones.getComponent(acciones.length - 1));
+        }
+        dialogo.pack();
+        dialogo.setMinimumSize(new Dimension(500, dialogo.getHeight()));
+        dialogo.setLocationRelativeTo(padre);
+        dialogo.setVisible(true);
+        if (padre instanceof JComponent componentePadre) {
+            componentePadre.requestFocusInWindow();
+        }
+        return resultado[0];
     }
 
-    private static void agregarFila(JPanel panel, JComponent componente, int arriba,
-                                    int abajo, boolean llenarAncho) {
-        componente.setAlignmentX(Component.CENTER_ALIGNMENT);
-        java.awt.GridBagConstraints constraints = new java.awt.GridBagConstraints();
-        constraints.gridx = 0;
-        constraints.gridy = panel.getComponentCount();
-        constraints.weightx = 1;
-        constraints.fill = llenarAncho
-                ? java.awt.GridBagConstraints.HORIZONTAL : java.awt.GridBagConstraints.NONE;
-        constraints.anchor = java.awt.GridBagConstraints.CENTER;
-        constraints.insets = new Insets(arriba, 0, abajo, 0);
-        panel.add(componente, constraints);
-    }
-
-    private static JButton boton(String texto, Color fondo, Color frente) {
-        ComponentesRedondeados.Boton boton = new ComponentesRedondeados.Boton(texto);
-        boton.setArco(8);
-        boton.setBackground(fondo);
-        boton.setForeground(frente);
-        boton.setFont(new Font("SansSerif", Font.BOLD, 14));
-        boton.setBorder(BorderFactory.createEmptyBorder(9, 12, 9, 12));
-        boton.setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR));
-        boton.setAlignmentX(Component.CENTER_ALIGNMENT);
-        return boton;
-    }
-
-    private static void configurarYMostrar(JDialog dialog, JPanel contenido, JButton predeterminado,
-                                           Component padre, int ancho) {
-        dialog.setContentPane(contenido);
-        dialog.getRootPane().setDefaultButton(predeterminado);
-        dialog.getRootPane().registerKeyboardAction(evento -> dialog.dispose(),
-                KeyStroke.getKeyStroke("ESCAPE"), JComponent.WHEN_IN_FOCUSED_WINDOW);
-        dialog.pack();
-        dialog.setSize(ancho, Math.max(dialog.getHeight(), dialog.getPreferredSize().height));
-        dialog.setLocationRelativeTo(padre);
-        dialog.setVisible(true);
-        if (padre instanceof JComponent componente) componente.requestFocusInWindow();
-    }
-
-    private static String escapar(String texto) {
-        return texto.replace("&", "&amp;").replace("<", "&lt;")
-                .replace(">", "&gt;").replace("\"", "&quot;").replace("'", "&#39;");
-    }
-
-    private static String textoAccionPredeterminado(String titulo) {
-        String normalizado = titulo == null
-                ? "" : titulo.toLowerCase(java.util.Locale.ROOT);
-        if (normalizado.contains("elimin")) return "Eliminar";
+    private static String textoAccion(String titulo, TipoModal tipo) {
+        String normalizado = titulo == null ? "" : titulo.toLowerCase(java.util.Locale.ROOT);
+        if (tipo == TipoModal.ELIMINACION || normalizado.contains("elimin")) return "Eliminar";
         if (normalizado.contains("desactiv")) return "Desactivar";
         if (normalizado.contains("activ")) return "Activar";
         if (normalizado.contains("sesión") || normalizado.contains("sesion")) {
@@ -247,42 +204,81 @@ public final class CustomDialog {
         return "Aceptar";
     }
 
-    /** Icono vectorial correspondiente al tipo de diálogo. */
-    private static final class Icono implements Icon {
+    private static String escapar(String texto) {
+        return texto.replace("&", "&amp;").replace("<", "&lt;")
+                .replace(">", "&gt;").replace("\"", "&quot;").replace("'", "&#39;");
+    }
+
+    private static final class Icono implements javax.swing.Icon {
         private final TipoModal tipo;
-        Icono(TipoModal tipo) { this.tipo = tipo; }
-        private int tamano() { return tipo.confirmacion ? 100 : 84; }
-        @Override public int getIconWidth() { return tamano(); }
-        @Override public int getIconHeight() { return tamano(); }
-        @Override public void paintIcon(Component componente, Graphics g, int x, int y) {
-            Graphics2D p = (Graphics2D) g.create();
-            p.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-            if (tipo.confirmacion) {
-                p.setColor(new Color(0xF97316));
-                p.fillOval(x, y, tamano(), tamano());
-                java.awt.geom.Path2D triangulo = new java.awt.geom.Path2D.Double();
-                triangulo.moveTo(x + 50, y + 22);
-                triangulo.lineTo(x + 78, y + 73);
-                triangulo.lineTo(x + 22, y + 73);
-                triangulo.closePath();
-                p.setColor(Color.WHITE);
-                p.setStroke(new java.awt.BasicStroke(5, java.awt.BasicStroke.CAP_ROUND,
-                        java.awt.BasicStroke.JOIN_ROUND));
-                p.draw(triangulo);
-                p.setStroke(new java.awt.BasicStroke(5, java.awt.BasicStroke.CAP_ROUND,
-                        java.awt.BasicStroke.JOIN_ROUND));
-                p.drawLine(x + 50, y + 39, x + 50, y + 55);
-                p.fillOval(x + 47, y + 62, 6, 6);
-                p.dispose();
-                return;
+        private final int tamano = 72;
+
+        private Icono(TipoModal tipo) {
+            this.tipo = tipo;
+        }
+
+        @Override public int getIconWidth() { return tamano; }
+        @Override public int getIconHeight() { return tamano; }
+
+        @Override public void paintIcon(Component componente, Graphics graphics, int x, int y) {
+            Graphics2D g = (Graphics2D) graphics.create();
+            g.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
+                    RenderingHints.VALUE_ANTIALIAS_ON);
+            int centroX = x + tamano / 2;
+            int centroY = y + tamano / 2;
+
+            if (null
+                    == tipo) {
+                g.setColor(AZUL);
+                g.fillOval(x + 4, y + 4, 64, 64);
+                g.setColor(Color.WHITE);
+                g.fillOval(centroX - 5, y + 16, 10, 10);
+                g.fillRoundRect(centroX - 5, y + 31, 10, 25, 5, 5);
+            } else switch (tipo) {
+                case ELIMINACION, ADVERTENCIA, AVISO_PRECAUCION -> {
+                    g.setColor(NARANJA);
+                    java.awt.Polygon triangulo = new java.awt.Polygon(
+                            new int[]{centroX, centroX + 34, centroX - 34},
+                            new int[]{y + 3, y + 66, y + 66}, 3);
+                    g.fillPolygon(triangulo);
+                    g.setColor(Color.WHITE);
+                    g.fillRoundRect(centroX - 4, centroY - 16, 8, 25, 4, 4);
+                    g.fillOval(centroX - 4, centroY + 13, 8, 8);
+                }
+                case CONFIRMACION -> {
+                    g.setColor(AZUL);
+                    g.fillOval(x + 4, y + 4, 64, 64);
+                    g.setColor(Color.WHITE);
+                    g.setFont(new Font("SansSerif", Font.BOLD, 52));
+                    g.drawString("?", x + 23, y + 56);
+                }
+                case ERROR -> {
+                    g.setColor(ROJO);
+                    g.fillOval(x + 4, y + 4, 64, 64);
+                    g.setColor(Color.WHITE);
+                    g.setStroke(new java.awt.BasicStroke(8, java.awt.BasicStroke.CAP_ROUND,
+                            java.awt.BasicStroke.JOIN_ROUND));
+                    g.drawLine(x + 24, y + 24, x + 48, y + 48);
+                    g.drawLine(x + 48, y + 24, x + 24, y + 48);
+                }
+                case EXITO -> {
+                    g.setColor(VERDE);
+                    g.fillOval(x + 4, y + 4, 64, 64);
+                    g.setColor(Color.WHITE);
+                    g.setStroke(new java.awt.BasicStroke(7, java.awt.BasicStroke.CAP_ROUND,
+                            java.awt.BasicStroke.JOIN_ROUND));
+                    g.drawLine(x + 20, y + 37, x + 30, y + 47);
+                    g.drawLine(x + 30, y + 47, x + 51, y + 24);
+                }
+                default -> {
+                    g.setColor(AZUL);
+                    g.fillOval(x + 4, y + 4, 64, 64);
+                    g.setColor(Color.WHITE);
+                    g.fillOval(centroX - 5, y + 16, 10, 10);
+                    g.fillRoundRect(centroX - 5, y + 31, 10, 25, 5, 5);
+                }
             }
-            p.setColor(tipo.fondoIcono);
-            p.fillOval(x, y, tamano(), tamano());
-            p.setColor(tipo.colorIcono);
-            p.setFont(new Font("SansSerif", Font.BOLD, tipo.glifo.equals("✓") ? 42 : 48));
-            int ancho = p.getFontMetrics().stringWidth(tipo.glifo);
-            p.drawString(tipo.glifo, x + (tamano() - ancho) / 2, y + 58);
-            p.dispose();
+            g.dispose();
         }
     }
 }

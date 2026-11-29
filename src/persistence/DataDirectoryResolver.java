@@ -42,7 +42,16 @@ public final class DataDirectoryResolver {
             return p;
         }
 
-        // 2. Directorio del JAR
+        // 2. Raíz del proyecto (busca pom.xml o src hacia arriba desde el working dir)
+        Path projectRoot = findProjectRoot(Paths.get("").toAbsolutePath());
+        if (projectRoot != null) {
+            Path p = projectRoot.resolve(DATA_FOLDER).toAbsolutePath().normalize();
+            Files.createDirectories(p);
+            cachedDirectory = p;
+            return p;
+        }
+
+        // 3. Directorio del JAR
         Path jarDir = getJarDirectory();
         if (jarDir != null) {
             Path p = jarDir.resolve(DATA_FOLDER).toAbsolutePath().normalize();
@@ -51,11 +60,22 @@ public final class DataDirectoryResolver {
             return p;
         }
 
-        // 3. Directorio de trabajo (fallback para desarrollo)
+        // 4. Directorio de trabajo (fallback para desarrollo)
         Path p = Paths.get("").toAbsolutePath().resolve(DATA_FOLDER).normalize();
         Files.createDirectories(p);
         cachedDirectory = p;
         return p;
+    }
+
+    private static Path findProjectRoot(Path start) {
+        Path current = start.toAbsolutePath().normalize();
+        while (current != null) {
+            if (Files.exists(current.resolve("pom.xml")) || Files.exists(current.resolve("src"))) {
+                return current;
+            }
+            current = current.getParent();
+        }
+        return null;
     }
 
     /**
