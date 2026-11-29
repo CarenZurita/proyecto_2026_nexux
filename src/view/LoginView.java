@@ -1,12 +1,42 @@
 package view;
 
-import java.awt.*;
+import java.awt.BasicStroke;
+import java.awt.BorderLayout;
+import java.awt.CardLayout;
+import java.awt.Color;
+import java.awt.Component;
+import java.awt.Cursor;
+import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.GradientPaint;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
+import java.awt.Image;
+import java.awt.Insets;
+import java.awt.RenderingHints;
 import java.awt.event.ActionListener;
 import java.awt.event.FocusAdapter;
 import java.awt.event.FocusEvent;
 import java.awt.geom.Path2D;
 import java.awt.image.BufferedImage;
-import javax.swing.*;
+
+import javax.swing.AbstractButton;
+import javax.swing.BorderFactory;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
+import javax.swing.Icon;
+import javax.swing.JButton;
+import javax.swing.JCheckBox;
+import javax.swing.JComponent;
+import javax.swing.JDialog;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JPasswordField;
+import javax.swing.JTextField;
+import javax.swing.SwingConstants;
 import javax.swing.border.AbstractBorder;
 
 /**
@@ -290,15 +320,18 @@ public class LoginView extends JFrame {
         String normalizado = titulo.toLowerCase(java.util.Locale.ROOT);
         if (normalizado.contains("elimin") || normalizado.contains("desactiv")
                 || normalizado.contains("borrar")) return TonoDialogo.DESTRUCTIVO;
-        if (normalizado.contains("sesión") || normalizado.contains("sesion")
-                || normalizado.contains("vaciar") || normalizado.contains("descartar"))
+        if (normalizado.contains("sesión") || normalizado.contains("sesion"))
+            return TonoDialogo.INFORMACION;
+        if (normalizado.contains("vaciar") || normalizado.contains("descartar"))
             return TonoDialogo.ADVERTENCIA;
         return TonoDialogo.INFORMACION;
     }
 
     public void mostrarErrorAutenticacion(int restantes) {
-        String texto = "Los credenciales ingresados no son válidos\n"
-                + "o la cuenta está deshabilitada.\nIntente nuevamente.";
+        String texto = """
+                       Los credenciales ingresados no son v\u00e1lidos
+                       o la cuenta est\u00e1 deshabilitada.
+                       Intente nuevamente.""";
         if (restantes > 0) {
             texto += "\n\nIntentos restantes: " + restantes;
         } else {
@@ -472,8 +505,11 @@ public class LoginView extends JFrame {
     public static class MarcaIcon implements Icon {
         private final int tamano;
         public MarcaIcon(int tamano) { this.tamano = tamano; }
+        @Override
         public int getIconWidth() { return tamano; }
+        @Override
         public int getIconHeight() { return tamano; }
+        @Override
         public void paintIcon(Component c, Graphics g, int x, int y) {
             Graphics2D p = (Graphics2D) g.create();
             p.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
@@ -510,8 +546,11 @@ public class LoginView extends JFrame {
 
     /** Icono de la casilla de mostrar contraseña. */
     private static class CasillaIcon implements Icon {
+        @Override
         public int getIconWidth() { return 20; }
+        @Override
         public int getIconHeight() { return 20; }
+        @Override
         public void paintIcon(Component c, Graphics g, int x, int y) {
             AbstractButton boton = (AbstractButton)c;
             Graphics2D p = (Graphics2D)g.create();
@@ -576,8 +615,11 @@ public class LoginView extends JFrame {
     private static class AccesoIcon implements Icon {
         private final boolean clave;
         AccesoIcon(boolean clave) { this.clave = clave; }
+        @Override
         public int getIconWidth() { return 20; }
+        @Override
         public int getIconHeight() { return 22; }
+        @Override
         public void paintIcon(Component c, Graphics g, int x, int y) {
             Graphics2D p = (Graphics2D) g.create(); p.translate(x, y);
             p.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);

@@ -1,7 +1,4 @@
-admin;Administrador;ADMINISTRADOR;true;MQJN0tVvejmh+g+orn6shg==;L4cX1yupVSAmcpmm6Q04r6RCzmM2ZnzW4R6OHrMvgVA=;yAxQRiBOTHDIectKjRktPg==;nbmL8Xl9Uv5KVdarHw4rjUw/bs8VyKsYc7UKwLynxEE=;MDSXt0FEGFWOszylZnuCNQ==;j44xjfrPZYg9ERVNqg/4w7xICDEy78qHmqMrMbhmuas=;0;0;1
-adrian1;adrian vargas;ENCARGADO;true;WfcVsCwJNrfbH0lnm3aUxQ==;h31fGIPHbqBPg/iHwxKPpbz59zPeQ75qI/xymQt8/a8=;2
-ramiro1;ramiro vargas;ENCARGADO;false;T9GqE+JF2sOz3vIknzwlSA==;wD2o6yIP3wMddmpX9YWQXv4zCeWImVC18OBkUTXQD9k=;3
-caren;Caren Zurita Mallcu;ENCARGADO;true;Lu8+1DWRYDddSzujdrEQUg==;Zii8R/vMM3ibRjgD2NraM9LahPeOnbjfPbh+0sD/6+A=;4
-jdmhm;Juan Daniel;ADMINISTRADOR;false;E0QBy1faKmsK2qDb11s8pA==;jT7KzMfcv/HcfKSE73TZm1YfTGU1OHxHzzr1pqg+j/U=;aCUbQNMhMq+1Xz3fQZDgng==;rD+wHRgddZiUoVAOpvXuHrb8SXC3fQq7ma8Z3KXbP/U=;zHwuc+mec4T3lv3aVjUKsA==;jXST3kBaOj5osy8Mdh/O3XP2iaZ8F3pAPwVhZKPGp8I=;0;0;5
-juanh;Juan Huertas;ENCARGADO;true;epT9YVZjvYTriXX1sdZrrA==;1umf7UzrrZ5ey9UzuAcbqMKU9RJGHeiDcJDSz2A5B04=;6
-juan;juan daniel Huertas;ENCARGADO;false;T+OUz+WBrr04noz3ai9UnQ==;GJp2oIDnjv73obZRyBxdUPnxAH8Lea1C8kOLCuz8N44=;7
+admin;Administrador;ADMINISTRADOR;true;j8U/NGjrLf0fwyzBzCK55A==;rN1U3coBamtoIxb95gYToH2qMfeB2k1a0XT9ExepQ=;yAxQRiBOTHDIectKjRktPg==;nbmL8Xl9Uv5KVdarHw4rjUw/bs8VyKsYc7UKwLynxEE=;MDSXt0FEGFWOszylZnuCNQ==;j44xjfrPZYg9ERVNqg/4w7xICDEy78qHmqMrMbhmuas=;0;0;1
+juand;Juan Daniel Huertas;ENCARGADO;true;JTOQO+n+s5JdfBuGZ5fEZw==;IcBV88eLvI5oJmLWIgdpXYH/sTXu6Ss2FN4mGLfoLUs=;2
+carenz;Caren Zurita;ENCARGADO;true;DUDR5L/zglR56CXJBmD1Zg==;RLkNTG/zxotbFrmC1YxX3Z/fNuVYGsyEVx63z+5LAU=;3
+adrianv;Adrian Vargas;ENCARGADO;true;4xazTX9pxfkGR84TIXMPIA==;LCkDOp894TbBphxwM2sEbI8a5mvM2I8a5mvMo7L4c5m4=;4
