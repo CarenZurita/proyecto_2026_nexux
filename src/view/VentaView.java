@@ -23,9 +23,11 @@ import java.util.Objects;
 
 import javax.swing.Box;
 import javax.swing.BoxLayout;
+import javax.swing.DefaultListModel;
 import javax.swing.JButton;
 import javax.swing.JComponent;
 import javax.swing.JLabel;
+import javax.swing.JList;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
@@ -401,18 +403,34 @@ public class VentaView extends JPanel {
                             m);
                 }
 
-                Object opcion = JOptionPane.showInputDialog(
-                        this,
-                        "Seleccione el medicamento:",
-                        "Resultados de búsqueda",
-                        JOptionPane.QUESTION_MESSAGE,
-                        null,
-                        opciones.keySet().toArray(),
-                        opciones.keySet().iterator().next());
+                DefaultListModel<String> modeloLista = new DefaultListModel<>();
+                for (String clave : opciones.keySet()) {
+                    modeloLista.addElement(clave);
+                }
 
-                if (opcion == null) return;
+                JList<String> lista = new JList<>(modeloLista);
+                lista.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+                lista.setSelectedIndex(0);
+                lista.setFont(new Font("SansSerif", Font.PLAIN, 14));
+                lista.setFixedCellHeight(32);
 
-                elegido = opciones.get(opcion.toString());
+                JScrollPane scroll = new JScrollPane(lista);
+                scroll.setPreferredSize(new Dimension(440, 260));
+
+                JPanel cuerpo = new JPanel(new BorderLayout(0, 10));
+                cuerpo.setOpaque(false);
+                cuerpo.setBorder(new EmptyBorder(0, 0, 8, 0));
+                cuerpo.add(new JLabel("Seleccione el medicamento:"), BorderLayout.NORTH);
+                cuerpo.add(scroll, BorderLayout.CENTER);
+
+                int resultado = CustomDialog.mostrarComponente(
+                        this, "Resultados de búsqueda", cuerpo,
+                        CustomDialog.TipoModal.CONFIRMACION,
+                        new String[]{"Seleccionar", "Cancelar"});
+
+                if (resultado != 0) return;
+
+                elegido = opciones.get(lista.getSelectedValue());
             }
 
             if (elegido.estaVencido()) {
