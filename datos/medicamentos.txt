@@ -1,10 +1,10 @@
-Paracetamol 500 mg;MED-001;Analgésico;Caja x 20 comprimidos;Bagó;50;15/08/2028;12.5;0;Sin marca
-Ibuprofeno 400 mg;MED-002;Antiinflamatorio;Caja x 10 cápsulas blandas;INTI;40;20/11/2027;18.0;0;Sin marca
-Amoxicilina 500 mg;MED-003;Antibiótico;Caja x 21 cápsulas;COFAR;30;10/05/2028;35.0;0;Sin marca
-Loratadina 10 mg;MED-004;Otro;Caja x 10 tabletas;Farmacorp;60;30/09/2028;15.0;0;Sin marca
-Omeprazol 20 mg;MED-005;Antiácido;Frasco x 14 cápsulas;Farmacorp;45;12/03/2028;22.0;0;Sin marca
-Losartán 50 mg;MED-006;Otro;Caja x 30 tabletas;Otro;25;25/01/2029;55.0;0;Sin marca
-Metformina 850 mg;MED-007;Otro;Caja x 30 tabletas;INTI;35;18/07/2028;42.0;0;Sin marca
+Paracetamol 500 mg;MED-001;Analgésico;Comprimidos;Bagó;50;15/08/2028;12.5;0;Sin marca
+Ibuprofeno 400 mg;MED-002;Antiinflamatorio;Cápsulas blandas;INTI;40;20/11/2027;18.0;0;Sin marca
+Amoxicilina 500 mg;MED-003;Antibiótico;Cápsulas;COFAR;30;10/05/2028;35.0;0;Sin marca
+Loratadina 10 mg;MED-004;Otro;Tabletas;Farmacorp;60;30/09/2028;15.0;0;Sin marca
+Omeprazol 20 mg;MED-005;Antiácido;Cápsulas;Farmacorp;45;12/03/2028;22.0;0;Sin marca
+Losartán 50 mg;MED-006;Otro;Tabletas;Otro;25;25/01/2029;55.0;0;Sin marca
+Metformina 850 mg;MED-007;Otro;Tabletas;INTI;35;18/07/2028;42.0;0;Sin marca
 Salbutamol 100 mcg;MED-008;Otro;Inhalador x 200 dosis;Bagó;20;05/12/2027;48.0;0;Sin marca
-Diclofenaco 75 mg/3 ml;MED-009;Analgésico;Caja x 5 ampollas;INTI;30;14/06/2028;28.5;0;Sin marca
+Diclofenaco 75 mg/3 ml;MED-009;Analgésico;Ampollas;INTI;30;14/06/2028;28.5;0;Sin marca
 Complejo b;MED-010;Vitamina;Frasco x 30 grageas;Bagó;50;22/10/2028;30.0;0;Sin marca
