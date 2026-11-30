@@ -1,2 +1,3 @@
 admin;Administrador;ADMINISTRADOR;true;N9t+rlqKXnBu0q+6HqcOCQ==;6pJZNqcHBw8kNpa1XqHrqGUb/0bFlckBvCS2kGv+lJE=;mHH3zx19xSYa7GU1fmgsOg==;ydkV7ItxbPeQUeZ1DrnaWROZJLiIl9Ss3uFJf3cBVlM=;ZxfRrKR4xh6oi3ouk4J65A==;s2VDTeeUfA58d9LzT+rXybGJd6DHhmywtMWhMSJ0qfc=;0;0;1
 juand;Juan Daniel Huertas;ENCARGADO;true;JTOQO+n+s5JdfBuGZ5fEZw==;IcBV88eLvI5oJmLWIgdpXYH/sTXu6Ss2FN4mGLfoLUs=;2
+caren;caren zurita;ENCARGADO;true;779PdOrTqh0BEqJQ2mL/gA==;Xo8YyZJtpuDi2C3Cjx9kv/5A1vI5BY+7Jt7lcly+5Yc=;3

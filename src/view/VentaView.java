@@ -62,6 +62,7 @@ public class VentaView extends JPanel {
     private JTextField txtEfectivo;
 
     private JLabel lblProducto;
+    private JLabel lblPresentacion;
     private JLabel lblStock;
     private JLabel lblPrecio;
     private JLabel lblTotal;
@@ -180,20 +181,21 @@ public class VentaView extends JPanel {
 
         agregar(izquierda, Box.createVerticalStrut(20));
 
-        JPanel info = new JPanel(new GridLayout(3, 1, 5, 8));
+        JPanel info = new JPanel(new GridLayout(4, 1, 5, 8));
         info.setBackground(new Color(248, 250, 252));
         info.setBorder(new EmptyBorder(15, 15, 15, 15));
         info.setMaximumSize(
-                new Dimension(Integer.MAX_VALUE, 125));
+           new Dimension(Integer.MAX_VALUE, 150));
 
         lblProducto = new JLabel("Producto: Ninguno");
+        lblPresentacion = new JLabel("Presentación: -");
         lblStock = new JLabel("Stock: -");
         lblPrecio = new JLabel("Precio: Bs 0.00");
 
         info.add(lblProducto);
+        info.add(lblPresentacion);
         info.add(lblStock);
         info.add(lblPrecio);
-
         agregar(izquierda, info);
 
         agregar(izquierda, Box.createVerticalStrut(20));
@@ -236,7 +238,7 @@ public class VentaView extends JPanel {
         derecha.add(cabeceraCarrito, BorderLayout.NORTH);
 
         String[] columnas = {
-                "Medicamento", "Cant.", "Precio", "Subtotal"
+                "Medicamento","Presentación","Cant.", "Precio", "Subtotal"
         };
 
         modeloTabla = new DefaultTableModel(columnas, 0) {
@@ -370,6 +372,7 @@ public class VentaView extends JPanel {
 
         seleccionado = null;
         lblProducto.setText("Producto: Ninguno");
+        lblPresentacion.setText("Presentación: -");
         lblStock.setText("Stock: -");
         lblPrecio.setText("Precio: Bs 0.00");
 
@@ -423,14 +426,17 @@ public class VentaView extends JPanel {
             seleccionado = elegido;
 
             lblProducto.setText(
-                    "Producto: " + elegido.getNombre());
+                "Producto: " + elegido.getNombre());
+
+            lblPresentacion.setText(
+                "Presentación: " + elegido.getPresentacion());
 
             lblStock.setText(
-                    "Stock: " + elegido.getCantidadDisponible());
+                "Stock: " + elegido.getCantidadDisponible());
 
             lblPrecio.setText(
-                    "Precio: " + dinero(
-                            BigDecimal.valueOf(elegido.getPrecio())));
+               "Precio: " + dinero(
+                   BigDecimal.valueOf(elegido.getPrecio())));
 
         } catch (IOException | RuntimeException ex) {
             error(ex);
@@ -569,6 +575,7 @@ public class VentaView extends JPanel {
         txtEfectivo.setText("");
 
         lblProducto.setText("Producto: Ninguno");
+        lblPresentacion.setText("Presentación: -");
         lblStock.setText("Stock: -");
         lblPrecio.setText("Precio: Bs 0.00");
 
@@ -599,6 +606,7 @@ public class VentaView extends JPanel {
 
             modeloTabla.addRow(new Object[]{
                     item.medicamento.getNombre(),
+                    item.medicamento.getPresentacion(),
                     item.cantidad,
                     dinero(BigDecimal.valueOf(
                             item.medicamento.getPrecio())),
